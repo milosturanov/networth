@@ -4,7 +4,7 @@ import { SignOut } from "@/lib/auth/auth";
 import {
   Home,
   ChartLine,
-  UserGroup,
+  ArrowLeftRight,
   CircleUserRound,
   LogOut,
 } from "lucide-react";
@@ -33,8 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link href="/dashboard/category-overview">
                   <ChartLine width={24} height={24} />
                 </Link>
-                <Link href="#">
-                  <UserGroup width={24} height={24} />
+                <Link href="/dashboard/transactions">
+                  <ArrowLeftRight width={24} height={24} />
                 </Link>
                 <Link href="/dashboard/profile">
                   <CircleUserRound width={24} height={24} />

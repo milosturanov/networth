@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, CircleChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 
 type Transaction = {
@@ -17,43 +17,87 @@ export default function TransactionsClient({
 }: {
   Transactions: Transaction[];
 }) {
+  const Months = Transactions.map((transaction) => {
+    return transaction.createdat.toLocaleString("en-EN", { month: "long" });
+  });
+
+  const uniqueMonths = [...new Set(Months)];
+  console.log(uniqueMonths);
+
   return (
-    <div className="flex px-5 pt-5 gap-4  flex-col">
-      <Link href="/dashboard" className="flex gap-4">
-        <ChevronLeft height={32} width={32} />
-        <h1 className="text-2xl font-medium">Transactions</h1>
-      </Link>
-      <div className="grid grid-cols-5 gap-2 text-sm text-accent3 font-medium">
-        <h4>Name</h4>
-        <h4>Date</h4>
-        <h4 className="truncate">Billed Account</h4>
-        <h4>Amount</h4>
-        <h4></h4>
+    <div className="flex flex-col px-5 py-6 mx-auto gap-4">
+      {/* Recurring Transactions Section */}
+      <div className="flex flex-col gap-4">
+        {/* Recurring Transactions Switch */}
+        <div className="flex gap-1 text-accent2 items-center">
+          <h1 className="text-xl font-medium">Recurring Transactions</h1>
+          <ChevronDown />
+        </div>
+        {/* COMING SOON IN v2.0 */}
+        <div className="w-full flex items-center justify-center py-16 bg-secondary rounded-[16px]">
+          <h1 className="opacity-50 text-accent2 font-light text-xl">
+            COMING SOON...
+          </h1>
+        </div>
       </div>
-      {Transactions.map((transaction, index) => {
-        return (
-          <div
-            className="grid grid-cols-5 text-xs font-medium gap-2"
-            key={index}
-          >
-            <h1 className="truncate">{transaction.transactionname}</h1>
-            <h1 className="truncate">
-              {transaction.createdat.toLocaleDateString("en-GB")}
-            </h1>
-            <h1 className="truncate">{transaction.accountname}</h1>
-            <h1 className="truncate">
-              {transaction.amount + " " + transaction.currencyId}
-            </h1>
-            <Link href={`/dashboard/transactions/${transaction.transactionid}`}>
-              <CircleChevronRight
-                width={16}
-                height={16}
-                className="ml-auto mr-auto"
-              />
-            </Link>
-          </div>
-        );
-      })}
+      {/* Previous Transactions Section */}
+      <div className="flex flex-col gap-4">
+        {/* Previous Transaction Switch */}
+        <div className="flex gap-1 items-center text-accent2">
+          <h1 className="text-xl">Previous Transactions</h1>
+          <ChevronDown />
+        </div>
+        {/* Previous Transactions */}
+        <div className="flex flex-col gap-4">
+          {uniqueMonths.map((month) => (
+            <div className="flex flex-col gap-2" key={month}>
+              <h1 className="font-medium opacity-50 text-accent2 ml-2">
+                {month}
+              </h1>
+              {/* Transactions for that particular month*/}
+              {Transactions.map((transaction) => {
+                if (
+                  month ===
+                  transaction.createdat.toLocaleString("en-EN", {
+                    month: "long",
+                  })
+                ) {
+                  return (
+                    <div
+                      className="flex p-4 gap-4 bg-secondary rounded-[16px] items-center"
+                      key={transaction.transactionid}
+                    >
+                      {/* Yellow Box for Date */}
+                      <div className="flex flex-col items-center justify-center w-20 h-20 text-primary font-medium bg-[#FFD900] rounded-[16px] ">
+                        <h1 className="text-3xl">
+                          {transaction.createdat.toLocaleString("en-EN", {
+                            day: "2-digit",
+                          })}
+                        </h1>
+                        <h1 className="text-xl">
+                          {transaction.createdat.toLocaleString("en-EN", {
+                            month: "short",
+                          })}
+                        </h1>
+                      </div>
+                      {/* Transaction Info */}
+                      <div className="flex flex-col gap-1 text-accent2 capitalize font-medium text-xl">
+                        <h1>{transaction.transactionname}</h1>
+                        <h1>
+                          {Number(transaction.amount).toLocaleString("de-DE", {
+                            minimumFractionDigits: 2,
+                          })}
+                        </h1>
+                        <h1 className="text-base">{transaction.accountname}</h1>
+                      </div>
+                    </div>
+                  );
+                }
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
