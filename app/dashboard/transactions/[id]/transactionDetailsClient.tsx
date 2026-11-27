@@ -33,7 +33,7 @@ export default function TransactionDetailsClient({
 }) {
   console.log(transactionDetails);
   return (
-    <div className="flex flex-col p-5 mx-auto w-full min-h-screen justify-between ">
+    <div className="flex flex-col p-5 mx-auto w-full h-screen justify-between">
       <div className="flex flex-col gap-9">
         <Link
           className="flex gap-4 items-center text-accent2"
