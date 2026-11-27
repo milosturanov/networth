@@ -49,6 +49,7 @@ export async function LoadTransactionDetails(transactionId: number) {
       T.Name as TransactionName,
       T.CreatedAt as CreatedAt,
       A.id as AccountId,
+      A.currencyId as "currencyId",
       A.Name as AccountName,
 	    C.Name as CategoryName,
       T.Amount as Amount

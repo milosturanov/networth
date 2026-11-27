@@ -63,7 +63,8 @@ export default function TransactionsClient({
                   })
                 ) {
                   return (
-                    <div
+                    <Link
+                      href={`/dashboard/transactions/${transaction.transactionid}`}
                       className="flex p-4 gap-4 bg-secondary rounded-[16px] items-center"
                       key={transaction.transactionid}
                     >
@@ -90,7 +91,7 @@ export default function TransactionsClient({
                         </h1>
                         <h1 className="text-base">{transaction.accountname}</h1>
                       </div>
-                    </div>
+                    </Link>
                   );
                 }
               })}

@@ -1,13 +1,6 @@
 "use client";
 
-import { SignOut } from "@/lib/auth/auth";
-import {
-  Home,
-  ChartLine,
-  ArrowLeftRight,
-  CircleUserRound,
-  LogOut,
-} from "lucide-react";
+import { Home, ChartLine, ArrowLeftRight, CircleUserRound } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -25,22 +18,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             animate={{ opacity: "100%" }}
           >
             {children}
-            {pathName !== "/dashboard/submit-transaction" && (
-              <div className="flex gap-12.5 bg-secondary fixed bottom-6 right-5 left-5 px-6 py-4 items-center justify-center rounded-[12px] text-accent1 z-100">
-                <Link href="/dashboard">
-                  <Home width={24} height={24} />
-                </Link>
-                <Link href="/dashboard/category-overview">
-                  <ChartLine width={24} height={24} />
-                </Link>
-                <Link href="/dashboard/transactions">
-                  <ArrowLeftRight width={24} height={24} />
-                </Link>
-                <Link href="/dashboard/profile">
-                  <CircleUserRound width={24} height={24} />
-                </Link>
-              </div>
-            )}
+            /* Navbar */
+            {!pathName.startsWith("/dashboard/transactions/") &&
+              pathName !== "/dashboard/submit-transaction" && (
+                <div className="flex gap-12.5 bg-secondary fixed bottom-6 right-5 left-5 px-6 py-4 items-center justify-center rounded-[12px] text-accent1 z-100">
+                  <Link href="/dashboard">
+                    <Home width={24} height={24} />
+                  </Link>
+                  <Link href="/dashboard/category-overview">
+                    <ChartLine width={24} height={24} />
+                  </Link>
+                  <Link href="/dashboard/transactions">
+                    <ArrowLeftRight width={24} height={24} />
+                  </Link>
+                  <Link href="/dashboard/profile">
+                    <CircleUserRound width={24} height={24} />
+                  </Link>
+                </div>
+              )}
           </motion.main>
         </AnimatePresence>
       </body>

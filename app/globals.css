@@ -118,13 +118,13 @@ body::-webkit-scrollbar {
 .transactionDetailsLabel {
   font-size: 14px;
   font-weight: medium;
-  color: #00000060;
+  color: var(--color-accent1);
   margin-bottom: -4px;
 }
 .transactionDetailsValue {
   font-size: 18px;
   font-weight: medium;
-  color: #000000;
+  color: var(--color-accent2);
 }
 
 .cardGradient {
