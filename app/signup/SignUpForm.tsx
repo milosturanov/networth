@@ -59,6 +59,9 @@ export default function SignUpForm({ currencies }: { currencies: Currency[] }) {
           <CurrencyCombobox
             onValueChange={setSelectedCurrencyId}
             currencies={currencies}
+            width="w-20"
+            height="h-20"
+            placeholder="Select Currency"
           />
         </div>
         <Input
