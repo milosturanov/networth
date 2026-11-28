@@ -12,9 +12,9 @@ import { Currency } from "@/lib/types";
 type CurrencyComboboxProps = {
   currencies: Currency[];
   onValueChange: (value: string | null) => void;
-  placeholder: string;
-  width: string;
-  height: string;
+  placeholder: string | null;
+  width: string | null;
+  height: string | null;
 };
 
 export default function CurrencyCombobox({
@@ -27,7 +27,7 @@ export default function CurrencyCombobox({
   return (
     <Combobox items={currencies} onValueChange={onValueChange}>
       <ComboboxInput
-        placeholder={placeholder}
+        placeholder={placeholder || ""}
         className={`border-none bg-secondary! text-accent2 ${width} ${height}`}
       />
 
