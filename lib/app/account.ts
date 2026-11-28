@@ -72,10 +72,13 @@ export async function CreateNewAccount(
   currencyId: string,
   hexCode: string,
 ) {
-  await pool.query(
-    "INSERT INTO Account(userId, name, currencyId, hexcode) values($1,$2,$3,$4)",
+  const result = await pool.query(
+    "INSERT INTO Account(userId, name, currencyId, hexcode) values($1,$2,$3,$4) returning id",
     [userId, accountName, currencyId, hexCode],
   );
+
+  console.log(result.rows[0]);
+  return result.rows[0];
 }
 
 export async function AccountRebalance(accountId: number) {

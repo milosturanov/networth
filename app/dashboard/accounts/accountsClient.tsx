@@ -50,7 +50,7 @@ export default function AccountsClient({
   );
 
   return (
-    <div className="flex flex-col px-5 pt-5 gap-8">
+    <div className="flex flex-col px-5 py-6 gap-8">
       <Link href="/dashboard">
         <div className="flex items-center gap-4 text-accent2!">
           <ChevronLeft width={50} height={50} />
@@ -118,49 +118,13 @@ export default function AccountsClient({
           );
         })}
 
-        <Button
+        <Link
           className="bg-accent1 font-bold text-xs text-primary py-2 rounded-3xl flex justify-center"
-          onClick={() => {
-            SetOpen(!Open);
-          }}
+          href="/dashboard/accounts/create-account"
         >
           CREATE NEW ACCOUNT
-        </Button>
+        </Link>
       </div>
-
-      {/*<Dialog open={Open} onOpenChange={() => SetOpen(!Open)}>
-        <DialogContent>
-          <DialogHeader>Add New Account</DialogHeader>
-          <form
-            onSubmit={async () => {
-              if (SelectedCurrencyId)
-                await CreateNewAccount(
-                  userInfo.id,
-                  AccountName,
-                  SelectedCurrencyId,
-                );
-              redirect("/dashboard/accounts");
-            }}
-          >
-            <div className="flex flex-col gap-2">
-              <Input
-                placeholder="Enter Account Name"
-                onChange={(e) => {
-                  setAccountName(e.target.value);
-                }}
-              />
-              <CurrencyCombobox
-                onValueChange={setSelectedCurrencyId}
-                currencies={currencies}
-              />
-
-              <Button type="submit" className="bg-accent1 font-medium text-sm">
-                Finish
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>  */}
     </div>
   );
 }

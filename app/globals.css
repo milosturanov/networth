@@ -147,3 +147,7 @@ body {
 textarea {
   resize: none;
 }
+
+h1 {
+  color: var(--color-accent2);
+}
