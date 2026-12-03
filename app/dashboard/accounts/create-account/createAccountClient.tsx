@@ -6,6 +6,7 @@ import { Currency } from "@/lib/types";
 import { useState } from "react";
 import { CreateNewAccount } from "@/lib/app/account";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 export default function CreateAccountClient({
   Currencies,
@@ -114,9 +115,12 @@ export default function CreateAccountClient({
 
         {/* Buttons */}
         <div className="flex gap-2 justify-end">
-          <button className="px-4 py-2 rounded-[12px] text-accent2 border border-secondary">
+          <Link
+            className="px-4 py-2 rounded-[12px] text-accent2 border border-secondary"
+            href="/dashboard/accounts"
+          >
             CANCEL
-          </button>
+          </Link>
           <button
             type="submit"
             className="px-4 py-2 rounded-[12px] text-accent2 bg-linear-to-r from-[#314755] via-[#26A0DA] to-[#314755]"

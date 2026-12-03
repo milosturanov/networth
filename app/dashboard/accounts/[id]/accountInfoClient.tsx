@@ -1,6 +1,11 @@
 "use client";
 
-import { MoreVertical } from "lucide-react";
+import { Trash } from "lucide-react";
+
+import DeletePopUp from "@/components/custom/deletePopUp";
+import { useState } from "react";
+import { DeleteAccount } from "@/lib/app/account";
+import { redirect } from "next/navigation";
 
 type AccountInfo = {
   id: number;
@@ -40,6 +45,8 @@ export default function AccountInfoClient({
     return item.createdAt.toLocaleString("sr-Latn", { month: "long" });
   });
 
+  const [deleteDialogOpen, setDeleteDailogOpen] = useState(false);
+
   const Months: string[] = [...new Set(createdAtArray)];
 
   return (
@@ -73,7 +80,7 @@ export default function AccountInfoClient({
         </div>
         {/* Three Dots for More Options */}
         <div className="w-full flex justify-end items-center">
-          <MoreVertical />
+          <Trash onClick={() => setDeleteDailogOpen(true)} />
         </div>
         {/* Decoration */}
         <div className="absolute w-12.5 h-12.5 bg-accent2 rounded-full top-7 -right-5" />
@@ -131,6 +138,15 @@ export default function AccountInfoClient({
           </div>
         ))}
       </div>
+      {deleteDialogOpen && (
+        <DeletePopUp
+          setDeleteDailogOpen={setDeleteDailogOpen}
+          onClick={async () => {
+            await DeleteAccount(accountInfo.id);
+            redirect("/dashboard/accounts");
+          }}
+        />
+      )}
     </div>
   );
 }

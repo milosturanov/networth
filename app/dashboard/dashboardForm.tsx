@@ -43,7 +43,8 @@ export default function DashboardForm({
         <div className="text-accent2 flex flex-col gap-2">
           <div className="flex flex-col gap-4">
             <h1 className="font-bold text-2xl">
-              Welcome back, <br /> <span className="text-[40px]">Miloš!</span>
+              Welcome back, <br />{" "}
+              <span className="text-[40px] capitalize">{userInfo.name}!</span>
             </h1>
             {/* Your todays networth is... */}
             <div className="flex flex-col ">
@@ -97,7 +98,7 @@ export default function DashboardForm({
                     {Math.round(element.networth / 1000) + "k"}{" "}
                   </h1>
                   <motion.div
-                    className={`w-5 ${element.isUser ? "opacity-100" : "opacity-20"} rounded-t-[6px]  max-h-30 bg-accent1 `}
+                    className={`w-5 ${element.isUser ? "opacity-100" : "opacity-20"} rounded-t-[6px]  max-h-30 bg-accent1 min-h-5`}
                     initial={{ height: "0%" }}
                     animate={{
                       height:

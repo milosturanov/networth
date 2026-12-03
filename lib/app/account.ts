@@ -81,6 +81,16 @@ export async function CreateNewAccount(
   return result.rows[0];
 }
 
+export async function DeleteAccount(accountId: number) {
+  pool.query(
+    `
+    DELETE FROM Account
+    WHERE id = $1
+    `,
+    [accountId],
+  );
+}
+
 export async function AccountRebalance(accountId: number) {
   await pool.query(
     `
@@ -118,8 +128,8 @@ export async function CalculateNetworth(userId: number) {
 export async function NetworthLastSixMonths(userId: number) {
   const result = await pool.query(
     `
-      WITH MonthlyBalanceChange as ( 
-	      SELECT 
+    WITH MonthlyBalanceChange as ( 
+	    SELECT 
         EXTRACT(YEAR FROM T.CreatedAt) as YEAR,
         EXTRACT(MONTH FROM T.CreatedAt) as MONTH,
 	      sum(
@@ -127,17 +137,16 @@ export async function NetworthLastSixMonths(userId: number) {
           WHEN C.categorytype = 'INC' THEN (T.Amount * (SELECT Rate FROM ExchangeRate WHERE firstCurrencyid = A.currencyId AND secondCurrencyId = U.currencyId))
           WHEN C.categorytype = 'EXP' THEN (-T.Amount * (SELECT Rate FROM ExchangeRate WHERE firstCurrencyid = A.currencyId AND secondCurrencyId = U.currencyId))
           ELSE 0
-        END
-	      ) as Difference
-    FROM Transaction T 
-    JOIN Category C ON T.CategoryId = C.id
-    JOIN Account A ON T.accountid = A.id
-	  JOIN Users U ON U.id = A.userId
-    WHERE T.Userid = $1
-    GROUP BY EXTRACT(YEAR FROM T.CreatedAt),EXTRACT(MONTH FROM T.CreatedAt)),
+        END) as Difference
+      FROM Transaction T 
+      JOIN Category C ON T.CategoryId = C.id
+      JOIN Account A ON T.accountid = A.id
+      JOIN Users U ON U.id = A.userId
+      WHERE T.Userid = $1
+        GROUP BY EXTRACT(YEAR FROM T.CreatedAt),EXTRACT(MONTH FROM T.CreatedAt)),
 
 
-	  NetworthForEachMonth as (
+    Networth AS (
     	SELECT 
       	YEAR,
       	MONTH,
@@ -145,13 +154,13 @@ export async function NetworthLastSixMonths(userId: number) {
         ORDER BY YEAR, MONTH
         ) as NetWorth,
         TRUE as "isUser"
-    FROM MonthlyBalanceChange
-    ORDER BY YEAR desc, MONTH desc
-    LIMIT 6)
-    
-    
-    SELECT * FROM NetworthForEachMonth
-    ORDER BY YEAR, MONTH ASC
+      FROM MonthlyBalanceChange
+        ORDER BY YEAR DESC, MONTH DESC
+          LIMIT 6)
+
+    SELECT * FROM Networth
+    ORDER BY YEAR ASC, MONTH ASC
+
     `,
     [userId],
   );

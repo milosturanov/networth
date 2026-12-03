@@ -51,6 +51,7 @@
   --color-accent2: #fffcf9;
   --color-secondary: #161616;
   --color-primary: #000000;
+  --color-destructive: #dc2626;
 }
 
 :root {
