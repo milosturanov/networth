@@ -4,6 +4,8 @@ import { SignOut } from "@/lib/auth/auth";
 import { User } from "@/lib/types";
 import { User2 } from "lucide-react";
 
+import Link from "next/link";
+
 export default function ProfileClient({ userInfo }: { userInfo: User }) {
   return (
     <div className="flex flex-col w-full py-6 px-5 gap-16">
@@ -28,6 +30,12 @@ export default function ProfileClient({ userInfo }: { userInfo: User }) {
         <button className="w-full py-4 bg-secondary text-accent2 rounded-[16px]">
           SUBMIT FEEDBACK
         </button>
+        <Link
+          href="/dashboard/profile/manage-categories"
+          className="w-full py-4 bg-secondary text-accent2 rounded-[16px] text-center"
+        >
+          MANAGE CATEGORIES
+        </Link>
         <button
           className="w-full py-4 bg-secondary text-accent2 rounded-[16px]"
           onClick={async () => {

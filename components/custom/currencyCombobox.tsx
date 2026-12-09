@@ -5,7 +5,6 @@ import {
   ComboboxEmpty,
   ComboboxList,
   ComboboxItem,
-  ComboboxValue,
 } from "../ui/combobox";
 import { Currency } from "@/lib/types";
 

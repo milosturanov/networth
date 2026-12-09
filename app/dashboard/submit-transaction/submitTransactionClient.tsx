@@ -140,7 +140,7 @@ export default function SubmitTransactionClient({
                         <button
                           key={item.id}
                           className="w-full flex items-center justify-center uppercase py-2 text-xl font-normal text-accent2 rounded-[16px]"
-                          style={{ background: item.hexCode }}
+                          style={{ border: "0.5px solid" + item.hexCode }}
                           onClick={() => {
                             setSelectedCategory(item.id);
                             setCurrentStep(3);
@@ -206,7 +206,7 @@ export default function SubmitTransactionClient({
                 </div>
                 {/* BACK BUTTON*/}
                 <button
-                  className="flex gap-1 text-accent1 bg-secondary rounded-[20px] px-4 py-2 w-min absolute bottom-6 left-5"
+                  className="flex gap-1 text-accent1 bg-secondary rounded-[20px] px-4 py-2 w-min fixed bottom-6 left-5"
                   onClick={() => {
                     setCurrentStep(2);
                   }}
