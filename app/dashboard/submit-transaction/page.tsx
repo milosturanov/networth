@@ -15,7 +15,7 @@ export default async function SubmitTransaction() {
     redirect("/login");
   }
 
-  const Categories = await LoadCategories();
+  const Categories = await LoadCategories(userId);
   const Accounts = await LoadAccountsById(userId);
 
   return (

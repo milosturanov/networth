@@ -138,15 +138,15 @@ export default function AccountInfoClient({
           </div>
         ))}
       </div>
-      {deleteDialogOpen && (
-        <DeletePopUp
-          setDeleteDailogOpen={setDeleteDailogOpen}
-          onClick={async () => {
-            await DeleteAccount(accountInfo.id);
-            redirect("/dashboard/accounts");
-          }}
-        />
-      )}
+
+      <DeletePopUp
+        isOpen={deleteDialogOpen}
+        setOpen={setDeleteDailogOpen}
+        onClick={async () => {
+          await DeleteAccount(accountInfo.id);
+          redirect("/dashboard/accounts");
+        }}
+      />
     </div>
   );
 }

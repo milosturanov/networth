@@ -1,15 +1,17 @@
 "use client";
 
 type Params = {
-  setDeleteDailogOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   onClick: () => void;
+  isOpen: boolean;
 };
 
-export default function DeletePopUp({ setDeleteDailogOpen, onClick }: Params) {
+export default function DeletePopUp({ setOpen, onClick, isOpen }: Params) {
+  if (!isOpen) return null;
   return (
     <div
       className="absolute top-0 bottom-0 left-0 right-0 flex items-center justify-center px-5 backdrop-blur-[10px]"
-      onClick={() => setDeleteDailogOpen(false)}
+      onClick={() => setOpen(false)}
     >
       <div
         className="flex flex-col bg-secondary p-4 rounded-[16px] gap-9"
@@ -34,7 +36,7 @@ export default function DeletePopUp({ setDeleteDailogOpen, onClick }: Params) {
           <button
             className="bg-[#3B3636] text-accent2 font-semibold  text-sm px-3 py-2 rounded-[8px]"
             onClick={() => {
-              setDeleteDailogOpen(false);
+              setOpen(false);
             }}
           >
             CANCEL
