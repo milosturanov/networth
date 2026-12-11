@@ -12,22 +12,20 @@ type CurrencyComboboxProps = {
   currencies: Currency[];
   onValueChange: (value: string | null) => void;
   placeholder: string | null;
-  width: string | null;
-  height: string | null;
+  className: string | null;
 };
 
 export default function CurrencyCombobox({
   currencies,
   onValueChange,
   placeholder,
-  width,
-  height,
+  className,
 }: CurrencyComboboxProps) {
   return (
     <Combobox items={currencies} onValueChange={onValueChange}>
       <ComboboxInput
         placeholder={placeholder || ""}
-        className={`border-none bg-secondary! text-accent2 ${width} ${height}`}
+        className={`border-none bg-secondary! text-accent2 ${className}`}
       />
 
       <ComboboxContent className="bg-secondary text-accent2">

@@ -4,7 +4,10 @@ import Link from "next/link";
 
 import { motion, AnimatePresence } from "framer-motion";
 
-import { CompleteNetworth } from "@/lib/formatData/actions";
+import {
+  CompleteNetworth,
+  NetworthBarNumberDisplay,
+} from "@/lib/formatData/actions";
 import { PartyPopper } from "lucide-react";
 
 import { User } from "@/lib/types";
@@ -51,7 +54,7 @@ export default function DashboardForm({
               <h1 className="font-thin text-xs">YOUR TODAYS NETWORTH IS</h1>
               <h1 className="text-[40px] text-accent1 font-semibold">
                 {Number(networth).toLocaleString("DE-de")}{" "}
-                <span className="text-xl">rsd</span>
+                <span className="text-xl">{userInfo.currencyId}</span>
               </h1>
             </div>
           </div>
@@ -95,7 +98,7 @@ export default function DashboardForm({
                   <h1
                     className={`font-semibold text-sm text-accent1 ${!element.isUser ? "hidden" : ""}`}
                   >
-                    {Math.round(element.networth / 1000) + "k"}{" "}
+                    {NetworthBarNumberDisplay(element.networth)}
                   </h1>
                   <motion.div
                     className={`w-5 ${element.isUser ? "opacity-100" : "opacity-20"} rounded-t-[6px]  max-h-30 bg-accent1 min-h-5`}

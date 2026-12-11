@@ -52,3 +52,27 @@ export function CompleteNetworth(NetworthLast6: NetworthLast6[]) {
 
   return NetworthLast6;
 }
+
+export function NetworthBarNumberDisplay(amount: number) {
+  if (amount < 999999) {
+    return (
+      Number(amount / 1000).toLocaleString("en-EN", {
+        maximumFractionDigits: 0,
+      }) + "K"
+    );
+  } else if (amount < 1000000) {
+    return (
+      Number(amount / 1000).toLocaleString("en-EN", {
+        maximumFractionDigits: 1,
+        minimumFractionDigits: 1,
+      }) + "K"
+    );
+  } else {
+    return (
+      Number(amount / 1000000).toLocaleString("en-EN", {
+        maximumFractionDigits: 1,
+        minimumFractionDigits: 1,
+      }) + "M"
+    );
+  }
+}

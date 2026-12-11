@@ -17,6 +17,7 @@ export default function SignUpForm({ currencies }: { currencies: Currency[] }) {
   );
 
   const [isLoading, setIsLoading] = useState(false);
+  const [invalidForm, setInvalidForm] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-10">
@@ -24,54 +25,81 @@ export default function SignUpForm({ currencies }: { currencies: Currency[] }) {
       <form
         className="flex flex-col items-center gap-2"
         onSubmit={async (e) => {
-          setIsLoading(true);
           e.preventDefault();
-          try {
+          setIsLoading(true);
+
+          if (
+            Username === "" ||
+            Password === "" ||
+            NetworthGoal <= 0 ||
+            SelectedCurrencyId === null
+          ) {
+            setInvalidForm(true);
+          } else {
             await Register(
               Username,
               Password,
-              SelectedCurrencyId!,
+              SelectedCurrencyId,
               NetworthGoal,
             );
-          } catch {
-            setIsLoading(false);
+            setInvalidForm(false);
           }
+
+          setIsLoading(false);
         }}
       >
-        <Input
-          placeholder="Username"
-          className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
-          value={Username}
-          onChange={(e) => {
-            setUsername(e.target.value);
-          }}
-        />
-        <Input
-          value={Password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-          }}
-          placeholder="Password"
-          type="password"
-          className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
-        />
-        <div className="w-full">
+        <div className="flex flex-col">
+          <Input
+            placeholder="Username"
+            className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
+            value={Username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
+          />
+          {invalidForm && Username === "" && (
+            <p className="text-destructive">Please enter your username</p>
+          )}
+        </div>
+        <div className="flex flex-col">
+          <Input
+            value={Password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+            placeholder="Password"
+            type="password"
+            className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
+          />
+          {invalidForm && Username === "" && (
+            <p className="text-destructive">Please enter your password</p>
+          )}
+        </div>
+
+        <div className="flex flex-col">
           <CurrencyCombobox
             onValueChange={setSelectedCurrencyId}
             currencies={currencies}
-            width="w-20"
-            height="h-20"
+            className="w-full h-10"
             placeholder="Select Currency"
           />
+          {invalidForm && SelectedCurrencyId === null && (
+            <p className="text-destructive">Please select your main currency</p>
+          )}
         </div>
-        <Input
-          placeholder="Networth Goal"
-          className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
-          type="number"
-          onChange={(e) => {
-            setNetworthGoal(Number(e.target.value));
-          }}
-        />
+        <div className="flex flex-col">
+          <Input
+            placeholder="Networth Goal"
+            className="rounded-[8px] text-accent2 py-2 bg-secondary px-4 w-full"
+            type="number"
+            onChange={(e) => {
+              setNetworthGoal(Number(e.target.value));
+            }}
+          />
+          {invalidForm && NetworthGoal <= 0 && (
+            <p className="text-destructive">Please enter valid networth goal</p>
+          )}
+        </div>
 
         <Link
           href="/login"
