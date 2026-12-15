@@ -16,11 +16,11 @@ export default function CreateAccountClient({
   userId: number;
 }) {
   const [selectedName, setSelectedName] = useState("Bali Trip 2027");
-  const [selectedCurrency, setSelectedCurrency] = useState<string | null>(
-    "RSD",
-  );
+  const [selectedCurrency, setSelectedCurrency] = useState<string | null>("");
   const [selectedBackgroundColor, setSelectedBackgroundColor] =
     useState("#CF7D1F");
+
+  const [showError, setShowError] = useState(false);
 
   return (
     <div className="flex flex-col px-5 py-6 w-full h-screen justify-between">
@@ -55,14 +55,22 @@ export default function CreateAccountClient({
         onSubmit={async (e) => {
           e.preventDefault();
 
-          const { id } = await CreateNewAccount(
-            userId,
-            selectedName,
-            selectedCurrency!,
-            selectedBackgroundColor,
-          );
-
-          redirect(`/dashboard/accounts/${id}`);
+          if (
+            selectedName === "" ||
+            selectedCurrency === "" ||
+            selectedBackgroundColor === ""
+          ) {
+            setShowError(true);
+          } else {
+            setShowError(false);
+            const { id } = await CreateNewAccount(
+              userId,
+              selectedName,
+              selectedCurrency!,
+              selectedBackgroundColor,
+            );
+            redirect(`/dashboard/accounts/${id}`);
+          }
         }}
       >
         {/* Inputs */}
@@ -74,8 +82,13 @@ export default function CreateAccountClient({
               onChange={(e) => setSelectedName(e.target.value)}
               type="text"
               className="bg-secondary w-full rounded-[12px] p-2 text-accent2"
-              placeholder="ex. Bali trip"
+              placeholder="ex. Bali trip 2027"
             />
+            {showError && selectedName === "" && (
+              <h1 className="text-destructive! text-sm">
+                You can't leave Account Name Blank
+              </h1>
+            )}
           </div>
           {/* Currency & Background Color Wrapper */}
           <div className="flex gap-8">
@@ -86,9 +99,13 @@ export default function CreateAccountClient({
                 currencies={Currencies}
                 onValueChange={setSelectedCurrency}
                 placeholder="RSD"
-                width="w-33"
-                height="h-10"
+                className="w-33 h-10"
               />
+              {showError && selectedCurrency === "" && (
+                <h1 className="text-destructive! text-sm">
+                  Please select currency
+                </h1>
+              )}
             </div>
             {/* Background Color Label & Input*/}
             <div className="flex flex-col gap-2">

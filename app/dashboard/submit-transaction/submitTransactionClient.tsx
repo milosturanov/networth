@@ -34,6 +34,8 @@ export default function SubmitTransactionClient({
   const [selectedName, setSelectedName] = useState("");
   const [selectedDescription, setSelectedDescription] = useState("");
 
+  const [showError, setShowError] = useState(false);
+
   const NumberPad = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   return (
@@ -179,7 +181,7 @@ export default function SubmitTransactionClient({
                   </h1>
                 </div>
                 {/* Accounts Listed */}
-                <div className="h-full w-full flex flex-col gap-3 items-center justify-center text-accent2 font-normal text-base">
+                <div className="h-min w-full flex flex-col gap-3 items-center justify-center text-accent2 font-normal text-base">
                   {accounts.map((item) => {
                     return (
                       <button
@@ -199,6 +201,7 @@ export default function SubmitTransactionClient({
                             " " +
                             item.currencyId}
                         </h1>
+                        {/* Account Decoration */}
                         <div className="h-12.5 w-12.5 absolute right-12.5 -bottom-6.25 bg-accent2 rounded-[100%]"></div>
                       </button>
                     );
@@ -231,14 +234,23 @@ export default function SubmitTransactionClient({
                 </div>
                 {/* Number Pad */}
                 <div className="h-full w-full flex flex-col gap-3 items-center justify-center text-accent2 font-semibold text-2xl">
-                  <h1 className="text-4xl lowercase">
-                    {Number(selectedAmount.replace(",", ".")).toLocaleString(
-                      "de-DE",
-                    ) +
-                      " " +
-                      accounts.find((element) => element.id === selectedAccount)
-                        ?.currencyId}{" "}
-                  </h1>
+                  <div className="flex flex-col items-center gap-1">
+                    <h1 className="text-4xl lowercase">
+                      {Number(selectedAmount.replace(",", ".")).toLocaleString(
+                        "de-DE",
+                      ) +
+                        " " +
+                        accounts.find(
+                          (element) => element.id === selectedAccount,
+                        )?.currencyId}{" "}
+                    </h1>
+                    {showError && selectedAmount === "0" && (
+                      <h1 className="text-destructive! text-sm">
+                        Value needs to be higher than 0
+                      </h1>
+                    )}
+                  </div>
+
                   <div className="flex flex-col gap-2.5">
                     {/* Num Pad */}
                     <div className="grid grid-cols-3 grid-rows-4 gap-2.5">
@@ -305,7 +317,12 @@ export default function SubmitTransactionClient({
                     <button
                       className="text-base bg-secondary text-accent1 w-full py-2 rounded-[10px]"
                       onClick={() => {
-                        setCurrentStep(5);
+                        if (selectedAmount === "0") {
+                          setShowError(true);
+                        } else {
+                          setShowError(false);
+                          setCurrentStep(5);
+                        }
                       }}
                     >
                       CONFIRM
@@ -340,15 +357,23 @@ export default function SubmitTransactionClient({
                 </div>
                 {/* Transaction Name, Description & Submit Button */}
                 <div className="h-full w-full flex flex-col gap-3 items-center justify-center text-accent2 font-semibold text-2xl">
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    className="w-full bg-secondary text-base text-accent2 px-4 py-2 font-medium rounded-[12px]"
-                    maxLength={20}
-                    onChange={(e) => {
-                      setSelectedName(e.target.value);
-                    }}
-                  />
+                  <div className="flex flex-col w-full items-start gap-1">
+                    <input
+                      type="text"
+                      placeholder="Name"
+                      className="w-full bg-secondary text-base text-accent2 px-4 py-2 font-medium rounded-[12px]"
+                      maxLength={20}
+                      onChange={(e) => {
+                        setSelectedName(e.target.value);
+                      }}
+                    />
+                    {showError && selectedName === "" && (
+                      <h1 className="text-destructive! text-sm ml-3">
+                        Name tile is required.
+                      </h1>
+                    )}
+                  </div>
+
                   <div className="relative w-full">
                     <textarea
                       placeholder="Description (Optional)"
@@ -367,16 +392,21 @@ export default function SubmitTransactionClient({
                   <button
                     className="w-full bg-secondary text-accent1 font-semibold text-base rounded-[16px] py-3"
                     onClick={async () => {
-                      await SubmitTransaction(
-                        selectedName,
-                        userId,
-                        selectedCategory,
-                        selectedAccount,
-                        Number(selectedAmount.replace(",", ".")),
-                        selectedDescription,
-                      );
+                      if (selectedName === "") {
+                        setShowError(true);
+                      } else {
+                        setShowError(false);
+                        await SubmitTransaction(
+                          selectedName,
+                          userId,
+                          selectedCategory,
+                          selectedAccount,
+                          Number(selectedAmount.replace(",", ".")),
+                          selectedDescription,
+                        );
 
-                      setCurrentStep(6);
+                        setCurrentStep(6);
+                      }
                     }}
                   >
                     SUBMIT
