@@ -30,9 +30,12 @@ export async function LoadTransactions(userId: number) {
     T.CreatedAt as CreatedAt,
     A.Name as AccountName,
     T.Amount as Amount,
-    A.CurrencyId as "currencyId"
+    A.CurrencyId as "currencyId",
+    C.name as "categoryName",
+    C.CategoryType as "categoryType"
     FROM Transaction T JOIN
     Account A ON T.accountId = A.id
+    JOIN Category C ON C.id = T.categoryId
     WHERE T.userId = $1
     ORDER BY CreatedAt desc`,
     [userId],

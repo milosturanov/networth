@@ -149,10 +149,6 @@ textarea {
   resize: none;
 }
 
-h1 {
-  color: var(--color-accent2);
-}
-
 input[type="color"]::-webkit-color-swatch-wrapper {
   padding: 0;
 }
