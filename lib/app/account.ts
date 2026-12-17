@@ -91,24 +91,6 @@ export async function DeleteAccount(accountId: number) {
   );
 }
 
-export async function AccountRebalance(accountId: number) {
-  await pool.query(
-    `
-    UPDATE Account
-      SET balance = (
-	      (SELECT COALESCE(SUM(amount),0) 
-        FROM Transaction T JOIN Category C ON T.categoryid = C.id
-        WHERE accountId = $1 AND C.categorytype = 'INC')
-	      -
-	      (SELECT COALESCE(SUM(amount),0) 
-        FROM Transaction T JOIN Category C ON T.categoryid = C.id
-        WHERE accountId = $1 AND C.categorytype = 'EXP'))
-	      WHERE id = $1
-    `,
-    [accountId],
-  );
-}
-
 export async function CalculateNetworth(userId: number) {
   // Sum of all accounts = networth ( balance * rate cuz different currencies )
   const result = await pool.query(

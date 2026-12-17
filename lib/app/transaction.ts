@@ -1,7 +1,7 @@
 "use server";
 
 import { pool } from "../db";
-import { AccountRebalance } from "./account";
+
 import { redirect } from "next/navigation";
 
 export async function SubmitTransaction(
@@ -16,7 +16,6 @@ export async function SubmitTransaction(
     "INSERT INTO Transaction(name,userId,categoryId,accountId,amount,description) VALUES($1,$2,$3,$4,$5,$6)",
     [name, userId, categoryId, accountId, amount, description],
   );
-  await AccountRebalance(accountId);
 
   return result.rows[0];
 }
@@ -78,8 +77,6 @@ export async function DeleteTransaction(
     `,
     [transactionId],
   );
-
-  await AccountRebalance(accountId);
 
   redirect("/dashboard/transactions");
 }

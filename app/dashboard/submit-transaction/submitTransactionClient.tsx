@@ -136,23 +136,42 @@ export default function SubmitTransactionClient({
                 </div>
                 {/* Categories Listed*/}
                 <div className="h-full w-full flex flex-col gap-2 items-center justify-center text-accent2 font-normal text-base">
-                  {categories.map((item) => {
-                    if (item.categoryType === categoryFilter) {
-                      return (
-                        <button
-                          key={item.id}
-                          className="w-full flex items-center justify-center uppercase py-2 text-xl font-normal text-accent2 rounded-[16px]"
-                          style={{ border: "0.5px solid" + item.hexCode }}
-                          onClick={() => {
-                            setSelectedCategory(item.id);
-                            setCurrentStep(3);
-                          }}
-                        >
-                          {item.name}
-                        </button>
-                      );
-                    }
-                  })}
+                  {categories.filter(
+                    (category) => category.categoryType === categoryFilter,
+                  ).length === 0 ? (
+                    <div className="flex flex-col items-center gap-6">
+                      <div className="flex flex-col gap-1 items-center">
+                        <h1 className="text-accent2 text-xl text-center">
+                          Hmm... Seems like you have no categories?
+                        </h1>
+                      </div>
+
+                      <Link
+                        href="/dashboard/profile/manage-categories"
+                        className="bg-secondary px-4 py-3 rounded-[12px] text-accent1"
+                      >
+                        Add Categories
+                      </Link>
+                    </div>
+                  ) : (
+                    categories.map((item) => {
+                      if (item.categoryType === categoryFilter) {
+                        return (
+                          <button
+                            key={item.id}
+                            className="w-full flex items-center justify-center uppercase py-2 text-xl font-normal text-accent2 rounded-[16px]"
+                            style={{ border: "0.5px solid" + item.hexCode }}
+                            onClick={() => {
+                              setSelectedCategory(item.id);
+                              setCurrentStep(3);
+                            }}
+                          >
+                            {item.name}
+                          </button>
+                        );
+                      }
+                    })
+                  )}
                 </div>
                 {/* BACK BUTTON*/}
                 <button
