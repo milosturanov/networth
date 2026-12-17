@@ -261,13 +261,14 @@ export default function SubmitTransactionClient({
                         " " +
                         accounts.find(
                           (element) => element.id === selectedAccount,
-                        )?.currencyId}{" "}
+                        )?.currencyId}
                     </h1>
-                    {showError && selectedAmount === "0" && (
-                      <h1 className="text-destructive! text-sm">
-                        Value needs to be higher than 0
-                      </h1>
-                    )}
+                    {showError &&
+                      (selectedAmount === "0" || selectedAmount === "0,") && (
+                        <h1 className="text-destructive! text-sm">
+                          Value needs to be higher than 0
+                        </h1>
+                      )}
                   </div>
 
                   <div className="flex flex-col gap-2.5">

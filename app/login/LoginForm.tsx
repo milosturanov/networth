@@ -13,8 +13,10 @@ export default function LoginForm() {
 
   const [invalidForm, setInvalidForm] = useState(false);
 
+  const [wrongPasswordPopUp, setWrongPasswordPopUp] = useState(false);
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-10">
+    <div className="min-h-screen flex flex-col items-center justify-center gap-10 relative">
       <h1 className="text-accent1 text-3xl font-bold">NETWORTH</h1>
       <form
         className="flex flex-col items-center gap-2"
@@ -26,7 +28,11 @@ export default function LoginForm() {
             setInvalidForm(true);
           } else {
             setInvalidForm(false);
-            await Login(Username, Password);
+            const result = await Login(Username, Password);
+
+            if (result === "403") {
+              setWrongPasswordPopUp(true);
+            }
           }
           setIsLoading(false);
         }}
@@ -73,6 +79,27 @@ export default function LoginForm() {
           Login
         </Button>
       </form>
+      {wrongPasswordPopUp && (
+        <div className="absolute w-full h-full flex items-center justify-center">
+          <div className="flex flex-col bg-secondary w-min p-8 rounded-[12px] text-accent2 gap-12 items-center text-center">
+            <div className="flex flex-col gap-1">
+              <h1 className="text-xl text-nowrap text-destructive">
+                WRONG PASSWORD
+              </h1>
+              <p>Seems like you entered wrong password, maybe try again?</p>
+            </div>
+
+            <button
+              className="px-3 py-2 border border-accent1 rounded-[8px]"
+              onClick={() => {
+                setWrongPasswordPopUp(false);
+              }}
+            >
+              TRY AGAIN
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -84,7 +84,7 @@ export default function ManageCategoriesClient({
               />
             </div>
 
-            <Trash color="#EF0707" />
+            <Trash color="#EF0707" onClick={() => setNewCategory(false)} />
           </div>
         )}
         {categories.map((item) => {

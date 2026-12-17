@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AnimatePresence>
           <motion.main
             key={pathName}
-            initial={{ opacity: "30%" }}
+            initial={{ opacity: "50%" }}
             animate={{ opacity: "100%" }}
           >
             {children}

@@ -27,7 +27,7 @@ export async function Register(
   redirect("/dashboard");
 }
 
-export async function Login(username: string, password: string) {
+export async function Login(name: string, password: string) {
   const CookieStore = await cookies();
 
   const sessionToken = CookieStore.get("session_token")?.value;
@@ -37,18 +37,17 @@ export async function Login(username: string, password: string) {
   }
 
   const { rows } = await pool.query("SELECT * FROM Users WHERE name = $1", [
-    username,
+    name,
   ]);
-
-  const { id, password_hash, name } = rows[0];
-
-  if (password === password_hash) {
-    CreateSession(id);
-    console.log("Login successful");
-    redirect("/dashboard");
-  } else {
-    console.log("Login unsuccessful");
-  }
+  try {
+    const { id, password_hash } = rows[0];
+    if (password === password_hash) {
+      CreateSession(id);
+      redirect("/dashboard");
+    } else {
+      return "403";
+    }
+  } catch {}
 }
 
 export async function SignOut() {

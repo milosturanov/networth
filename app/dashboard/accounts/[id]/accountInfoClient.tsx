@@ -6,6 +6,7 @@ import DeletePopUp from "@/components/custom/deletePopUp";
 import { useState } from "react";
 import { DeleteAccount } from "@/lib/app/account";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 type AccountInfo = {
   id: number;
@@ -87,56 +88,78 @@ export default function AccountInfoClient({
       </div>
       {/* Transactions separated by Months*/}
       <div className="flex flex-col gap-3">
-        {Months.map((month, index) => (
-          <div className="flex flex-col gap-2 w-full" key={index}>
-            <h1 className="font-semibold text-sm opacity-50 text-accent2 capitalize px-2">
-              {month}
+        {Months.length === 0 ? (
+          <div className="flex flex-col items-center gap-4 p-4 py-16 bg-secondary rounded-[16px] text-accent2">
+            <h1 className="text-accent2 text-center">
+              Hmm... Seems like you have no transactions on this account?
             </h1>
-            <div className="flex flex-col gap-0.5 ">
-              {transactions.map((transaction) => {
-                if (
-                  month ===
-                  transaction.createdAt.toLocaleString("sr-Latn", {
-                    month: "long",
-                  })
-                ) {
-                  return (
-                    /* Each Transaction */
-                    <div
-                      className="w-full grid grid-cols-3 px-2 py-4 bg-secondary text-accent2 text-sm font-semibold  first:rounded-t-[16px] last:rounded-b-[16px]  text-center items-center"
-                      key={transaction.id}
-                    >
-                      <h1 className="text-left capitalize">
-                        {transaction.name}
-                      </h1>
-                      <h1>
-                        {transaction.createdAt.toLocaleString("EN-gb", {
-                          dateStyle: "short",
-                        })}
-                      </h1>
-
-                      <h1
-                        style={{
-                          color:
-                            transaction.categoryType === "EXP"
-                              ? "#FF0000"
-                              : "#11DD11",
-                        }}
-                        className="lowercase opacity-50"
-                      >
-                        {Number(transaction.amount).toLocaleString("de-DE", {
-                          minimumFractionDigits: 2,
-                        }) +
-                          " " +
-                          transaction.currencyId}
-                      </h1>
-                    </div>
-                  );
-                }
-              })}
-            </div>
+            <Link
+              href="/dashboard/submit-transaction"
+              className="bg-secondary border border-accent1 px-4 py-3 rounded-[12px] text-accent1 w-min text-nowrap"
+            >
+              SUBMIT TRANSACTION
+            </Link>
+            <h1>OR</h1>
+            <Link
+              href="/dashboard/accounts"
+              className="bg-secondary border border-accent1 px-4 py-3 rounded-[12px] text-accent1 w-min text-nowrap"
+            >
+              GO BACK
+            </Link>
           </div>
-        ))}
+        ) : (
+          Months.map((month, index) => (
+            <div className="flex flex-col gap-2 w-full" key={index}>
+              <h1 className="font-semibold text-sm opacity-50 text-accent2 capitalize px-2">
+                {month}
+              </h1>
+              <div className="flex flex-col gap-0.5 ">
+                {transactions.map((transaction) => {
+                  if (
+                    month ===
+                    transaction.createdAt.toLocaleString("sr-Latn", {
+                      month: "long",
+                    })
+                  ) {
+                    return (
+                      /* Each Transaction */
+                      <Link
+                        href={`/dashboard/transactions/${transaction.id}`}
+                        className="w-full grid grid-cols-3 px-2 py-4 bg-secondary text-accent2 text-sm font-semibold  first:rounded-t-[16px] last:rounded-b-[16px]  text-center items-center"
+                        key={transaction.id}
+                      >
+                        <h1 className="text-left capitalize">
+                          {transaction.name}
+                        </h1>
+                        <h1>
+                          {transaction.createdAt.toLocaleString("EN-gb", {
+                            dateStyle: "short",
+                          })}
+                        </h1>
+
+                        <h1
+                          style={{
+                            color:
+                              transaction.categoryType === "EXP"
+                                ? "#FF0000"
+                                : "#11DD11",
+                          }}
+                          className="lowercase opacity-50"
+                        >
+                          {Number(transaction.amount).toLocaleString("de-DE", {
+                            minimumFractionDigits: 2,
+                          }) +
+                            " " +
+                            transaction.currencyId}
+                        </h1>
+                      </Link>
+                    );
+                  }
+                })}
+              </div>
+            </div>
+          ))
+        )}
       </div>
 
       <DeletePopUp

@@ -21,15 +21,12 @@ export default function ProfileClient({ userInfo }: { userInfo: User }) {
           />
         </div>
         <h1 className="text-sm opacity-50 font-semibold text-accent2 capitalize">
-          {userInfo.name + " Turanov"}
+          {userInfo.name}
         </h1>
       </div>
 
       {/* Buttons Feedback and Log Out*/}
       <div className="flex flex-col gap-2">
-        <button className="w-full py-4 bg-secondary text-accent2 rounded-[16px]">
-          SUBMIT FEEDBACK
-        </button>
         <Link
           href="/dashboard/profile/manage-categories"
           className="w-full py-4 bg-secondary text-accent2 rounded-[16px] text-center"
@@ -43,6 +40,9 @@ export default function ProfileClient({ userInfo }: { userInfo: User }) {
           }}
         >
           LOG OUT
+        </button>
+        <button className="w-full py-4 bg-secondary text-accent2 rounded-[16px] opacity-50">
+          SUBMIT FEEDBACK
         </button>
       </div>
     </div>

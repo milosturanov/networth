@@ -20,7 +20,7 @@ export default function DeletePopUp({ setOpen, onClick, isOpen }: Params) {
         }
       >
         <div className="flex flex-col gap-3">
-          <h1 className="text-xl font-semibold">
+          <h1 className="text-xl font-semibold text-accent2">
             Delete <span className="text-destructive">BANK ACCOUNT</span>{" "}
             Account?
           </h1>

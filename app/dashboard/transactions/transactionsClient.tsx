@@ -51,74 +51,90 @@ export default function TransactionsClient({
         </div>
         {/* Previous Transactions */}
         <div className="flex flex-col gap-4">
-          {uniqueMonths.map((month) => (
-            <div className="flex flex-col gap-4" key={month}>
-              <h1 className="font-medium opacity-50 text-accent2 ml-2">
-                {month}
+          {uniqueMonths.length === 0 ? (
+            <div className="flex flex-col items-center gap-4 p-4 py-16 bg-secondary rounded-[16px] text-accent2">
+              <h1 className="text-accent2 text-center">
+                Hmm... Seems like you have no transactions?
               </h1>
-              {/* Transactions for that particular month*/}
-              <div className="flex flex-col gap-4">
-                {Transactions.map((transaction) => {
-                  if (
-                    month ===
-                    transaction.createdat.toLocaleString("en-EN", {
-                      month: "long",
-                    })
-                  ) {
-                    return (
-                      <Link
-                        href={`/dashboard/transactions/${transaction.transactionid}`}
-                        className="flex flex-col gap-3 p-3 bg-secondary rounded-[12px]"
-                        key={transaction.transactionid}
-                      >
-                        {/* Transaction Name, Amount & Date */}
-                        <div className="flex w-full justify-between font-medium text-accent2 capitalize">
-                          {/* Transaction Name & Amount */}
-                          <div>
-                            <h1 className="text-xl">
-                              {transaction.transactionname}
-                            </h1>
-                            <h1
-                              style={{
-                                color:
-                                  transaction.categoryType === "INC"
-                                    ? "#11DD11"
-                                    : "#FF00000",
-                              }}
-                            >
-                              {Number(transaction.amount).toLocaleString(
-                                "de-DE",
-                                {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2,
-                                },
-                              )}
-                              <span className="text-xs lowercase">
-                                {" " + transaction.currencyId}
-                              </span>
-                            </h1>
-                          </div>
-                          <h1 className="text-[#FFCC00] text-sm">
-                            {transaction.createdat.toLocaleDateString("en-EN")}
-                          </h1>
-                        </div>
-                        {/* Transaction Category, Account & SEE MORE INFO BTN  */}
-                        <div className="flex text-accent2 opacity-50 text-xs justify-between items-end">
-                          <div className="flex flex-col">
-                            <h1>{transaction.categoryName}</h1>
-                            <h1>{transaction.accountname}</h1>
-                          </div>
-                          <h1 className="flex items-center">
-                            SEE MORE INFO <ChevronRight width={15} />
-                          </h1>
-                        </div>
-                      </Link>
-                    );
-                  }
-                })}
-              </div>
+              <Link
+                href="/dashboard/submit-transaction"
+                className="bg-secondary border border-accent1 px-4 py-3 rounded-[12px] text-accent1 w-min text-nowrap"
+              >
+                SUBMIT TRANSACTION
+              </Link>
             </div>
-          ))}
+          ) : (
+            uniqueMonths.map((month) => (
+              <div className="flex flex-col gap-4" key={month}>
+                <h1 className="font-medium opacity-50 text-accent2 ml-2">
+                  {month}
+                </h1>
+                {/* Transactions for that particular month*/}
+                <div className="flex flex-col gap-4">
+                  {Transactions.map((transaction) => {
+                    if (
+                      month ===
+                      transaction.createdat.toLocaleString("en-EN", {
+                        month: "long",
+                      })
+                    ) {
+                      return (
+                        <Link
+                          href={`/dashboard/transactions/${transaction.transactionid}`}
+                          className="flex flex-col gap-3 p-3 bg-secondary rounded-[12px]"
+                          key={transaction.transactionid}
+                        >
+                          {/* Transaction Name, Amount & Date */}
+                          <div className="flex w-full justify-between font-medium text-accent2 capitalize">
+                            {/* Transaction Name & Amount */}
+                            <div>
+                              <h1 className="text-xl">
+                                {transaction.transactionname}
+                              </h1>
+                              <h1
+                                style={{
+                                  color:
+                                    transaction.categoryType === "INC"
+                                      ? "#11DD11"
+                                      : "#FF00000",
+                                }}
+                              >
+                                {Number(transaction.amount).toLocaleString(
+                                  "de-DE",
+                                  {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  },
+                                )}
+                                <span className="text-xs lowercase">
+                                  {" " + transaction.currencyId}
+                                </span>
+                              </h1>
+                            </div>
+                            <h1 className="text-[#FFCC00] text-sm">
+                              {transaction.createdat.toLocaleDateString(
+                                "en-EN",
+                              )}
+                            </h1>
+                          </div>
+                          {/* Transaction Category, Account & SEE MORE INFO BTN  */}
+                          <div className="flex text-accent2 opacity-50 text-xs justify-between items-end">
+                            <div className="flex flex-col">
+                              <h1>{transaction.categoryName}</h1>
+                              <h1>{transaction.accountname}</h1>
+                            </div>
+                            <h1 className="flex items-center">
+                              SEE MORE INFO <ChevronRight width={15} />
+                            </h1>
+                          </div>
+                        </Link>
+                      );
+                    }
+                  })}
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>
