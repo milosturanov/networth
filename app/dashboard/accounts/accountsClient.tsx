@@ -51,12 +51,6 @@ export default function AccountsClient({
 
   return (
     <div className="flex flex-col px-5 py-6 gap-8">
-      <Link href="/dashboard">
-        <div className="flex items-center gap-4 text-accent2!">
-          <ChevronLeft width={50} height={50} />
-          <h1 className="text-2xl font-medium">Accounts Overview</h1>
-        </div>
-      </Link>
       <div className="flex flex-col gap-4 w-full">
         {accounts.map((item) => {
           const accountBalance = Number(item.balance).toLocaleString("de-DE", {

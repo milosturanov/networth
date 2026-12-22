@@ -39,12 +39,6 @@ export default function CategoryOverviewClient({
 
   return (
     <div className="w-full px-5 pt-5 flex flex-col gap-4">
-      <Link href="/dashboard">
-        <div className="flex items-center gap-4 text-accent2">
-          <ChevronLeft width={50} height={50} />
-          <h1 className="text-2xl font-medium">Category Overview</h1>
-        </div>
-      </Link>
       <Combobox
         items={Periods.map((item) => {
           return item.name;

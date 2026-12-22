@@ -33,16 +33,8 @@ export default function TransactionDetailsClient({
 }) {
   console.log(transactionDetails);
   return (
-    <div className="flex flex-col px-5 py-6 mx-auto w-full h-screen justify-between">
+    <div className="flex flex-col px-5 py-6 mx-auto w-full h-full justify-between">
       <div className="flex flex-col gap-9 ">
-        <Link
-          className="flex gap-4 items-center text-accent2"
-          href="/dashboard/transactions"
-        >
-          <ChevronLeft width={32} height={32} />
-          <h1 className="text-2xl font-medium">Transaction</h1>
-        </Link>
-
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <div>
