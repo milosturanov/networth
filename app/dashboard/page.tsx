@@ -2,13 +2,7 @@
 
 import { GetSession } from "@/lib/auth/session";
 import { LoadUser } from "@/lib/app/user";
-import {
-  CalculateNetworth,
-  LoadAccounts,
-  NetworthLastSixMonths,
-} from "@/lib/app/account";
-import { LoadTransactions } from "@/lib/app/transaction";
-import { LoadCategories } from "@/lib/app/category";
+import { CalculateNetworth, NetworthLastSixMonths } from "@/lib/app/account";
 
 import { redirect } from "next/navigation";
 import DashboardForm from "./dashboardForm";

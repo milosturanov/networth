@@ -52,6 +52,7 @@
   --color-secondary: #161616;
   --color-primary: #000000;
   --color-destructive: #dc2626;
+  --color-constructive: #11dd11;
 }
 
 :root {
@@ -143,6 +144,11 @@ body::-webkit-scrollbar {
 }
 body {
   background-color: #000000;
+}
+
+.transaction-details-box-style {
+  padding: 8px 64px 8px 8px;
+  border-radius: 8px;
 }
 
 textarea {

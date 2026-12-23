@@ -54,7 +54,9 @@ export async function LoadTransactionDetails(transactionId: number) {
       A.currencyId as "currencyId",
       A.Name as AccountName,
 	    C.Name as CategoryName,
-      T.Amount as Amount
+      T.Amount as Amount,
+      T.Description as Description,
+      C.CategoryType as "categoryType"
     FROM Transaction T JOIN
     Account A ON T.accountId = A.id 
 	  JOIN Category C ON T.CategoryId = C.id

@@ -1,19 +1,7 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTrigger,
-  DialogHeader,
-  DialogFooter,
-  DialogClose,
-} from "@/components/ui/dialog";
-import { DeleteTransaction } from "@/lib/app/transaction";
 
 type TransactionDetails = {
   transactionid: number;
@@ -24,6 +12,8 @@ type TransactionDetails = {
   categoryname: string;
   amount: number;
   currencyId: string;
+  description: string;
+  categoryType: string;
 };
 
 export default function TransactionDetailsClient({
@@ -31,82 +21,91 @@ export default function TransactionDetailsClient({
 }: {
   transactionDetails: TransactionDetails;
 }) {
-  console.log(transactionDetails);
   return (
-    <div className="flex flex-col px-5 py-6 mx-auto w-full h-full justify-between">
-      <div className="flex flex-col gap-9 ">
-        <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-8 h-screen">
+      <Link
+        href="/dashboard/transactions"
+        className="grid grid-cols-[1fr_auto_1fr] bg-secondary text-accent2 px-4 py-2 items-center"
+      >
+        <ArrowLeft strokeWidth={3} />
+        <h1 className="text-sm font-semibold">Transaction Details</h1>
+        <div></div>
+      </Link>
+      <div className="flex flex-col justify-between px-6 pb-6 h-full">
+        {/* Transaction Info Boxes */}
+        <div className="flex flex-col gap-3 text-accent2 capitalize">
+          {/* Transaction Name */}
           <div className="flex flex-col gap-1">
-            <div>
-              <h2 className="transactionDetailsLabel">Name</h2>
-              <h1 className="transactionDetailsValue">
-                {transactionDetails.transactionname}
-              </h1>
-            </div>
-            <div>
-              <h2 className="transactionDetailsLabel">Category</h2>
-              <h1 className="transactionDetailsValue">
-                {transactionDetails.categoryname}
-              </h1>
-            </div>
-            <div>
-              <h2 className="transactionDetailsLabel">Date</h2>
-              <h1 className="transactionDetailsValue">
-                {transactionDetails.createdat.toLocaleDateString("en-GB")}
-              </h1>
-            </div>
+            <h1 className="text-xs opacity-50">Transaction Name</h1>
+            <h1 className="text-sm bg-secondary w-min transaction-details-box-style font-semibold">
+              {transactionDetails.transactionname}
+            </h1>
           </div>
+          {/* Transaction Category */}
           <div className="flex flex-col gap-1">
-            <div>
-              <h2 className="transactionDetailsLabel">Account Billed</h2>
-              <h1 className="transactionDetailsValue">
+            <h1 className="text-xs opacity-50">Category</h1>
+            <h1 className="text-sm bg-secondary w-min transaction-details-box-style font-semibold">
+              {transactionDetails.categoryname}
+            </h1>
+          </div>
+          {/* Transaction Date */}
+          <div className="flex flex-col gap-1">
+            <h1 className="text-xs opacity-50">Date</h1>
+            <h1 className="text-sm bg-secondary w-min transaction-details-box-style font-semibold">
+              {transactionDetails.createdat.toLocaleDateString("en-GB")}
+            </h1>
+          </div>
+          {/* Account Name & Amount Wrapper */}
+          <div className="flex gap-4">
+            {/* Account Name */}
+            <div className="flex flex-col gap-1">
+              <h1 className="text-xs opacity-50">Account Name</h1>
+              <h1 className="text-sm bg-secondary w-min transaction-details-box-style font-semibold">
                 {transactionDetails.accountname}
               </h1>
             </div>
-            <div>
-              <h2 className="transactionDetailsLabel">Amount</h2>
-              <h1 className="transactionDetailsValue">
+            {/* Amount */}
+            <div className="flex flex-col gap-1">
+              <h1 className="text-xs opacity-50">Amount</h1>
+              <h1
+                className="text-sm bg-secondary w-min transaction-details-box-style font-semibold lowercase text-nowrap"
+                style={{
+                  color:
+                    transactionDetails.categoryType === "INC"
+                      ? "var(--color-constructive)"
+                      : "var(--color-destructive)",
+                }}
+              >
                 {Number(transactionDetails.amount).toLocaleString("de-DE", {
-                  minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
+                  minimumFractionDigits: 2,
                 }) +
                   " " +
                   transactionDetails.currencyId}
               </h1>
             </div>
           </div>
+          {/* Description */}
+          <div className="flex flex-col gap-1">
+            <h1 className="text-xs opacity-50">Description</h1>
+            <h1 className="text-sm bg-secondary w-min transaction-details-box-style font-semibold lowercase min-h-15 ">
+              <span className="opacity-50 font-light text-nowrap pr-16">
+                {transactionDetails.description
+                  ? transactionDetails.description
+                  : "no description."}
+              </span>
+            </h1>
+          </div>
+        </div>
+        <div className="w-full flex justify-end">
+          <button
+            className="text-medium text-sm p-2 bg-destructive text-accent2 w-min text-nowrap
+         rounded-[8px]"
+          >
+            Delete Transaction
+          </button>
         </div>
       </div>
-
-      <Dialog>
-        <DialogTrigger className="bg-[#DC2626] text-accent2 w-min text-sm p-2 rounded-sm font-medium h-min text-nowrap flex justify-end ml-auto">
-          Delete Transaction
-        </DialogTrigger>
-        <DialogContent className="bg-secondary">
-          <DialogHeader className="w-full text-nowrap text-accent1">
-            Delete {transactionDetails.transactionname} ?
-          </DialogHeader>
-          <DialogDescription>
-            Are you sure you want to delete this transaction?
-          </DialogDescription>
-          <DialogFooter className="flex flex-row justify-end items-center bg-secondary">
-            <DialogClose className="bg-primary text-accent2 p-2 h-max w-min rounded-sm">
-              Cancel
-            </DialogClose>
-            <Button
-              className="bg-[#DC2626] text-accent2 p-2 h-max w-min rounded-sm"
-              onClick={async () => {
-                await DeleteTransaction(
-                  transactionDetails.transactionid,
-                  transactionDetails.accountid,
-                );
-              }}
-            >
-              Confirm
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
